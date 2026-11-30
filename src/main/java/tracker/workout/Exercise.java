@@ -1,4 +1,5 @@
 package tracker.workout;
 
-public class Exercise {
+public record Exercise(String name, String muscleGroup) {
+
 }

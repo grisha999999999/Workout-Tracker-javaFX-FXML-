@@ -1,9 +1,6 @@
 package tracker.controllers;
 
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -12,26 +9,20 @@ import javafx.scene.layout.StackPane;
 public class MainController {
 
     @FXML
-    private ResourceBundle resources;
-
-    @FXML
-    private URL location;
-
-    @FXML
     private StackPane pagePlace;
 
     @FXML
-    void showProfileScene(ActionEvent event) {
+    void showProfileScene() {
         loadPage("profile-scene.fxml");
     }
 
     @FXML
-    void showStatisticScene(ActionEvent event) {
+    void showStatisticScene() {
         loadPage("statistic-scene.fxml");
     }
 
     @FXML
-    void showTrainingScene(ActionEvent event) {
+    void showTrainingScene() {
         loadPage("training-scene.fxml");
     }
 
