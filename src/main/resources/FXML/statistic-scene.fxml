@@ -5,63 +5,63 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #111111; -fx-background-radius: 15;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.StatisticController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #111111; -fx-background-radius: 15;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.StatisticController">
    <children>
-      <Label layoutX="50.0" layoutY="14.0" prefHeight="53.0" prefWidth="302.0" text="Monthly statistics">
+      <Label layoutX="56.0" layoutY="24.0" prefHeight="70.0" prefWidth="456.0" text="Monthly statistics">
          <font>
-            <Font name="System Bold" size="24.0" />
+            <Font name="Arial Bold" size="48.0" />
          </font>
       </Label>
-      <AnchorPane layoutX="46.0" layoutY="69.0" prefHeight="100.0" prefWidth="120.0" style="-fx-background-color: #222222; -fx-background-radius: 15;" AnchorPane.leftAnchor="50.0">
+      <AnchorPane layoutX="56.0" layoutY="113.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;" AnchorPane.leftAnchor="56.0">
          <children>
-            <Text layoutX="9.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Training sessions:" textAlignment="CENTER" wrappingWidth="102.0400390625">
+            <Text layoutX="9.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Training sessions:" textAlignment="CENTER" wrappingWidth="202.0400390625">
                <font>
-                  <Font name="Calibri Bold" size="18.0" />
+                  <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="240.0" layoutY="69.0" prefHeight="100.0" prefWidth="120.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
+      <AnchorPane layoutX="390.0" layoutY="113.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
          <children>
-            <Text layoutX="9.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Calories burned:" textAlignment="CENTER" wrappingWidth="102.0400390625">
+            <Text layoutX="5.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Calories burned:" textAlignment="CENTER" wrappingWidth="220.0">
                <font>
-                  <Font name="Calibri Bold" size="18.0" />
+                  <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="422.0" layoutY="69.0" prefHeight="100.0" prefWidth="120.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
+      <AnchorPane layoutX="717.0" layoutY="113.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
          <children>
-            <Text layoutX="13.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total time:" textAlignment="CENTER" wrappingWidth="102.0400390625">
+            <Text layoutX="27.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total time:" textAlignment="CENTER" wrappingWidth="166.0400390625">
                <font>
-                  <Font name="Calibri Bold" size="18.0" />
+                  <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="50.0" layoutY="231.0" prefHeight="100.0" prefWidth="120.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
+      <AnchorPane layoutX="50.0" layoutY="419.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
          <children>
-            <Text layoutX="5.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total weight lifted:" textAlignment="CENTER" wrappingWidth="110.0400390625">
+            <Text layoutX="9.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total weight lifted:" textAlignment="CENTER" wrappingWidth="202.0400390625">
                <font>
-                  <Font name="Calibri Bold" size="18.0" />
+                  <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="240.0" layoutY="231.0" prefHeight="100.0" prefWidth="120.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
+      <AnchorPane layoutX="390.0" layoutY="419.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
          <children>
-            <Text layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="average improvement bests:" textAlignment="CENTER" wrappingWidth="120.0">
+            <Text layoutX="5.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="average improvement bests:" textAlignment="CENTER" wrappingWidth="210.0400390625">
                <font>
-                  <Font name="Calibri Bold" size="16.0" />
+                  <Font name="Calibri Bold" size="28.0" />
                </font>
             </Text>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="422.0" layoutY="231.0" prefHeight="100.0" prefWidth="120.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
+      <AnchorPane layoutX="717.0" layoutY="419.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
          <children>
-            <Text layoutX="9.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="weight change:" textAlignment="CENTER" wrappingWidth="102.0400390625">
+            <Text layoutX="14.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="weight change:" textAlignment="CENTER" wrappingWidth="191.0400390625">
                <font>
-                  <Font name="Calibri Bold" size="18.0" />
+                  <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
          </children>

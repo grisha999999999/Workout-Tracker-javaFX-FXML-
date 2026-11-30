@@ -35,7 +35,18 @@
                   <Font name="Consolas Bold" size="18.0" />
                </font>
                <VBox.margin>
-                  <Insets left="10.0" top="50.0" />
+                  <Insets left="10.0" top="70.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#showProfileScene" prefHeight="50.0" prefWidth="140.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Profile">
+               <font>
+                  <Font name="Consolas Bold" size="18.0" />
+               </font>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets left="10.0" top="70.0" />
                </VBox.margin>
             </Button>
          </children>

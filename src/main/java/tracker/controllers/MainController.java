@@ -21,6 +21,11 @@ public class MainController {
     private StackPane pagePlace;
 
     @FXML
+    void showProfileScene(ActionEvent event) {
+        loadPage("profile-scene.fxml");
+    }
+
+    @FXML
     void showStatisticScene(ActionEvent event) {
         loadPage("statistic-scene.fxml");
     }
