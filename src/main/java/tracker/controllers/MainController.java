@@ -5,11 +5,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
+import tracker.service.TrackerService;
 
 public class MainController {
 
     @FXML
     private StackPane pagePlace;
+
+    private final TrackerService service = new TrackerService();
 
     @FXML
     void showProfileScene() {
@@ -35,9 +38,15 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/FXML/" + fxml));
             Parent page = loader.load();
-            pagePlace.getChildren().setAll(page);
-        } catch (IOException _) {
 
+            Object controller = loader.getController();
+            if (controller instanceof ServiceAware serviceAware) {
+                serviceAware.setService(this.service);
+            }
+
+            pagePlace.getChildren().setAll(page);
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

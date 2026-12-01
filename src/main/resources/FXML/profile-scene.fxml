@@ -6,10 +6,9 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #111111; -fx-background-radius: 15;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.ProfileController">
    <children>
-      <Button layoutX="800.0" layoutY="130.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Create profile">
+      <Button layoutX="800.0" layoutY="130.0" mnemonicParsing="false" onAction="#openCreateProfileMenu" prefHeight="60.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Create profile">
          <font>
             <Font name="Arial Bold" size="18.0" />
          </font>
@@ -21,12 +20,12 @@
       </Label>
       <AnchorPane layoutX="79.0" layoutY="117.0" prefHeight="520.0" prefWidth="670.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
          <children>
-            <Text layoutX="14.0" layoutY="53.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Username: Please, create profile" wrappingWidth="637.359375">
+            <Text fx:id="name" layoutX="14.0" layoutY="53.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Name: please, create profile" wrappingWidth="637.359375">
                <font>
                   <Font name="Arial Bold" size="36.0" />
                </font>
             </Text>
-            <Text layoutX="14.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your weight: please, create profile">
+            <Text fx:id="weight" layoutX="14.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your weight: please, create profile">
                <font>
                   <Font name="Arial Bold" size="36.0" />
                </font>
