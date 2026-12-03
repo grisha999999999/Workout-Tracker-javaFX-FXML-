@@ -7,6 +7,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.DialogPane;
+import javafx.scene.control.TextArea;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -19,6 +20,14 @@ import java.util.Objects;
 
 
 public class ProfileController implements ServiceAware {
+
+    @FXML
+    private TextArea notesArea;
+    @FXML
+    private Text name;
+    @FXML
+    private Text weight;
+
     private TrackerService service;
 
     @Override
@@ -26,12 +35,6 @@ public class ProfileController implements ServiceAware {
         this.service = service;
         updateData();
     }
-
-    @FXML
-    private Text name;
-
-    @FXML
-    private Text weight;
 
     @FXML
     void openCreateProfileMenu(ActionEvent event) {
@@ -52,15 +55,29 @@ public class ProfileController implements ServiceAware {
     }
 
     @FXML
+    void clearNotes() {
+        notesArea.clear();
+    }
+
+    @FXML
     void initialize() {
+        notesArea.textProperty().addListener((_, _, newValue) -> {
+            if (service != null || service.getUser() != null) {
+                service.updateUserNotes(newValue);
+            }
+        });
     }
 
     public void updateData() {
         if (service == null || service.getUser() == null) {
+            notesArea.setDisable(true);
+            notesArea.setPromptText("Create profile before start writing");
             return;
         }
+        notesArea.setDisable(false);
+        notesArea.setText(service.getUser().getNote());
         name.setText("Name: " + service.getUser().getName());
-        weight.setText("Weight: " + service.getUser().getWeight());
+        weight.setText("Weight: " + service.getUser().getWeight() + " kg");
     }
 
     private void showAlert(String contextText) {

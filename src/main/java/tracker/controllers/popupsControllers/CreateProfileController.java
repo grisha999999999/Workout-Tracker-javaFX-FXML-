@@ -41,7 +41,7 @@ public class CreateProfileController implements ServiceAware, PopupControllerAwa
     @FXML
     void confirmCreate() {
         try {
-            service.setUser(createUser());
+            service.createUser(inputName.getText().trim(), inputWeight.getText().trim());
             controller.updateData();
             closeMenu();
         } catch (InputException e) {
@@ -59,20 +59,5 @@ public class CreateProfileController implements ServiceAware, PopupControllerAwa
         Stage stage = (Stage) inputName.getScene().getWindow();
         stage.close();
     }
-    private User createUser() {
-        try {
-            String name = inputName.getText().trim();
-            if (name.isBlank()) {
-                throw new InputException("The name must not be empty");
-            }
-            String rawWeight = inputWeight.getText().trim().replace(",", ".");
-            double weight = Double.parseDouble(rawWeight);
-            if (weight < 0 || weight > 250) {
-                throw new InputException("Enter the correct weight");
-            }
-            return new User(name, weight);
-        } catch (NumberFormatException e) {
-            throw new InputException("weight must be a number");
-        }
-    }
+
 }

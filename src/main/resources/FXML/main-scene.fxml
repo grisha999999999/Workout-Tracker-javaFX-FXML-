@@ -19,34 +19,34 @@
    <left>
       <VBox prefHeight="337.0" prefWidth="150.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#showTrainingScene" prefHeight="50.0" prefWidth="140.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Training">
+            <Button mnemonicParsing="false" onAction="#showTrainingScene" prefHeight="50.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Training">
                <font>
-                  <Font name="Consolas Bold" size="18.0" />
+                  <Font name="Arial Bold" size="20.0" />
                </font>
                <VBox.margin>
-                  <Insets left="10.0" top="50.0" />
+                  <Insets top="40.0" />
                </VBox.margin>
                <padding>
                   <Insets left="10.0" />
                </padding>
             </Button>
-            <Button mnemonicParsing="false" onAction="#showStatisticScene" prefHeight="50.0" prefWidth="140.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Statistic" VBox.vgrow="ALWAYS">
+            <Button mnemonicParsing="false" onAction="#showStatisticScene" prefHeight="50.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Statistic" VBox.vgrow="ALWAYS">
                <font>
-                  <Font name="Consolas Bold" size="18.0" />
+                  <Font name="Arial Bold" size="20.0" />
                </font>
                <VBox.margin>
-                  <Insets left="10.0" top="70.0" />
+                  <Insets top="70.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#showProfileScene" prefHeight="50.0" prefWidth="140.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Profile">
+            <Button mnemonicParsing="false" onAction="#showProfileScene" prefHeight="50.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Profile">
                <font>
-                  <Font name="Consolas Bold" size="18.0" />
+                  <Font name="Arial Bold" size="20.0" />
                </font>
                <padding>
                   <Insets left="10.0" />
                </padding>
                <VBox.margin>
-                  <Insets left="10.0" top="70.0" />
+                  <Insets top="70.0" />
                </VBox.margin>
             </Button>
          </children>

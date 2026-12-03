@@ -80,24 +80,11 @@ public class UpdateProfileDataController implements ServiceAware, PopupControlle
     }
 
     private void updateUser() {
-        try {
-            if (inputName.isVisible()) {
-                String newName = inputName.getText().trim();
-                if (newName.isBlank()) {
-                    throw new InputException("The name must not be empty");
-                }
-                service.changeName(newName);
-            }
-            if (inputWeight.isVisible()) {
-                String newWeight = inputWeight.getText().replace(",", ".");
-                double parsedNewWeight = Double.parseDouble(newWeight);
-                if (parsedNewWeight < 0 || parsedNewWeight > 300) {
-                    throw new InputException("Enter the correct weight");
-                }
-                service.changeWeight(parsedNewWeight);
-            }
-        } catch (NumberFormatException e) {
-            throw new InputException("Weight must be a number");
+        if (nameCheckBox.isSelected()) {
+            service.updateProfileName(inputName.getText().trim());
+        }
+        if (weightCheckBox.isSelected()) {
+            service.updateProfileWeight(inputWeight.getText().trim());
         }
     }
 
