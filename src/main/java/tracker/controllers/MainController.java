@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
+import tracker.controllers.interfaces.ServiceAware;
 import tracker.service.TrackerService;
 
 public class MainController {

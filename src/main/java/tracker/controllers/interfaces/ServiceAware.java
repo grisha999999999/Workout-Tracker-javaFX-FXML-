@@ -1,4 +1,4 @@
-package tracker.controllers;
+package tracker.controllers.interfaces;
 
 import tracker.service.TrackerService;
 

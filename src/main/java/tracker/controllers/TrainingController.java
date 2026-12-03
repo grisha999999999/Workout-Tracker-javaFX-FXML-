@@ -1,6 +1,7 @@
 package tracker.controllers;
 
 import javafx.fxml.FXML;
+import tracker.controllers.interfaces.ServiceAware;
 import tracker.service.TrackerService;
 
 public class TrainingController implements ServiceAware {

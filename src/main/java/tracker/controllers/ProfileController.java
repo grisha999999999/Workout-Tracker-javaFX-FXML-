@@ -11,8 +11,11 @@ import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
+import tracker.controllers.interfaces.PopupControllerAware;
+import tracker.controllers.interfaces.ServiceAware;
 import tracker.service.TrackerService;
 import java.io.IOException;
+import java.util.Objects;
 
 
 public class ProfileController implements ServiceAware {
@@ -65,19 +68,21 @@ public class ProfileController implements ServiceAware {
         alert.setTitle("Warning");
         alert.setHeaderText(null);
         alert.setContentText(contextText);
+
         DialogPane dialogPane = alert.getDialogPane();
-        dialogPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        dialogPane.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
         alert.showAndWait();
     }
 
-    private  void openPopupMenu(String fxml, String title, ActionEvent event) {
+    private <T extends ServiceAware> void openPopupMenu(String fxml, String title, ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
             Parent root = loader.load();
 
-            Object controller = loader.getController();
-            if (controller instanceof ServiceAware serviceAware) {
-                serviceAware.setService(this.service);
+            T controller = loader.getController();
+            controller.setService(service);
+            if (controller instanceof PopupControllerAware popupControllerAware) {
+                popupControllerAware.setController(this);
             }
 
             Stage popupStage = new Stage();

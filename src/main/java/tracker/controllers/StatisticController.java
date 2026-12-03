@@ -1,8 +1,7 @@
 package tracker.controllers;
 
-import java.net.URL;
-import java.util.ResourceBundle;
 import javafx.fxml.FXML;
+import tracker.controllers.interfaces.ServiceAware;
 import tracker.service.TrackerService;
 
 public class StatisticController implements ServiceAware {

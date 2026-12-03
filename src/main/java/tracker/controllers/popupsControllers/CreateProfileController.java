@@ -2,17 +2,17 @@ package tracker.controllers.popupsControllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import tracker.controllers.ProfileController;
-import tracker.controllers.ServiceAware;
+import tracker.controllers.interfaces.PopupControllerAware;
+import tracker.controllers.interfaces.ServiceAware;
+import tracker.exceptions.InputException;
 import tracker.service.TrackerService;
 import tracker.service.User;
 
-public class CreateProfileController implements ServiceAware {
+public class CreateProfileController implements ServiceAware, PopupControllerAware {
 
     @FXML
     private TextField inputName;
@@ -23,27 +23,29 @@ public class CreateProfileController implements ServiceAware {
     @FXML
     private Text warningText;
 
+    private ProfileController controller;
     private TrackerService service;
 
     @Override
     public void setService(TrackerService service) {
         this.service = service;
     }
+    @Override
+    public <T> void setController(T controller) {this.controller = (ProfileController) controller;}
 
     @FXML
-    void closeWindow(ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
+    void closeWindow() {
+        closeMenu();
     }
 
     @FXML
-    void confirmCreate(ActionEvent event) {
+    void confirmCreate() {
         try {
             service.setUser(createUser());
-            warningText.setText("Successfully");
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.close();
-        } catch (RuntimeException e) {
+            controller.updateData();
+            closeMenu();
+        } catch (InputException e) {
+            warningText.setVisible(true);
             warningText.setText(e.getMessage());
         }
     }
@@ -53,23 +55,24 @@ public class CreateProfileController implements ServiceAware {
 
     }
 
+    private void closeMenu() {
+        Stage stage = (Stage) inputName.getScene().getWindow();
+        stage.close();
+    }
     private User createUser() {
         try {
             String name = inputName.getText().trim();
             if (name.isBlank()) {
-                throw new RuntimeException("Error: name cannot be empty");
+                throw new InputException("The name must not be empty");
             }
             String rawWeight = inputWeight.getText().trim().replace(",", ".");
             double weight = Double.parseDouble(rawWeight);
             if (weight < 0 || weight > 250) {
-                throw new RuntimeException("Error: enter the weight correctly");
+                throw new InputException("Enter the correct weight");
             }
             return new User(name, weight);
         } catch (NumberFormatException e) {
-            throw new RuntimeException("Error: weight must be a number");
-        } catch (IllegalArgumentException e) {
-            throw new RuntimeException("Error: " + e.getMessage());
+            throw new InputException("weight must be a number");
         }
     }
-
 }
