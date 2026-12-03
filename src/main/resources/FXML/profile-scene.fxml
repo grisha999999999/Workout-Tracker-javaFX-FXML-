@@ -51,7 +51,7 @@
             </Button>
          </children>
       </AnchorPane>
-      <Button layoutX="800.0" layoutY="200.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Update data">
+      <Button layoutX="800.0" layoutY="200.0" mnemonicParsing="false" onAction="#openUpdateData" prefHeight="60.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Update data">
          <font>
             <Font name="Arial Bold" size="18.0" />
          </font>

@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.DialogPane;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -30,7 +32,20 @@ public class ProfileController implements ServiceAware {
 
     @FXML
     void openCreateProfileMenu(ActionEvent event) {
-        openPopupMenu("/FXML/popups/profilePage/createProfileMenu.fxml", "Create profile", event);
+        if (service == null || service.getUser() == null) {
+            openPopupMenu("/FXML/popups/profilePage/createProfileMenu.fxml", "Create profile", event);
+        } else {
+            showAlert("Profiles already exists");
+        }
+    }
+
+    @FXML
+    void openUpdateData(ActionEvent event) {
+        if (service != null && service.getUser() != null) {
+            openPopupMenu("/FXML/popups/profilePage/updateDataMenu.fxml", "Update data", event);
+        } else {
+            showAlert("Please, create a profile");
+        }
     }
 
     @FXML
@@ -41,8 +56,18 @@ public class ProfileController implements ServiceAware {
         if (service == null || service.getUser() == null) {
             return;
         }
-        name.setText("Name:" + service.getUser().getName());
+        name.setText("Name: " + service.getUser().getName());
         weight.setText("Weight: " + service.getUser().getWeight());
+    }
+
+    private void showAlert(String contextText) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Warning");
+        alert.setHeaderText(null);
+        alert.setContentText(contextText);
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        alert.showAndWait();
     }
 
     private  void openPopupMenu(String fxml, String title, ActionEvent event) {
