@@ -16,9 +16,9 @@ public class ExerciseSet {
     }
 
     public String getExerciseName() {
-        return exercise.name();
+        return exercise.getName();
     }
-
+    public String geExerciseMuscleGroup() {return exercise.getMuscleGroup();}
     public int getSets() {
         return sets;
     }

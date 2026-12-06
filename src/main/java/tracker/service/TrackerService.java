@@ -1,6 +1,7 @@
 package tracker.service;
 
 import tracker.exceptions.InputException;
+import tracker.workout.Exercise;
 
 public class TrackerService {
     private User user;
@@ -63,5 +64,16 @@ public class TrackerService {
 
     public void updateUserNotes(String newValue) {
         user.setNote(newValue);
+    }
+
+    public void addExercise(String name, String muscleGroup) {
+        if (name.isBlank()) {
+            throw new InputException("The exercise name must not be empty");
+        }
+        if (muscleGroup.isBlank()) {
+            throw new InputException("The exercise muscle group must not be empty");
+        }
+        user.addExerciseToSet(new Exercise(name, muscleGroup));
+
     }
 }

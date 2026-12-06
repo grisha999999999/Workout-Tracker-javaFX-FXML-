@@ -7,7 +7,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #111111; -fx-background-radius: 15;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.ProfileController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #111111; -fx-background-radius: 15;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.profileControllers.ProfileController">
    <children>
       <Button layoutX="800.0" layoutY="130.0" mnemonicParsing="false" onAction="#openCreateProfileMenu" prefHeight="60.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Create profile">
          <font>

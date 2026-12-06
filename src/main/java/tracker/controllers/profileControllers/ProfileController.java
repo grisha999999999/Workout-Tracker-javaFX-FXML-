@@ -1,4 +1,4 @@
-package tracker.controllers;
+package tracker.controllers.profileControllers;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -68,7 +68,7 @@ public class ProfileController implements ServiceAware {
         });
     }
 
-    public void updateData() {
+    void updateData() {
         if (service == null || service.getUser() == null) {
             notesArea.setDisable(true);
             notesArea.setPromptText("Create profile before start writing");
@@ -97,7 +97,7 @@ public class ProfileController implements ServiceAware {
             Parent root = loader.load();
 
             T controller = loader.getController();
-            controller.setService(service);
+            controller.setService(this.service);
             if (controller instanceof PopupControllerAware popupControllerAware) {
                 popupControllerAware.setController(this);
             }

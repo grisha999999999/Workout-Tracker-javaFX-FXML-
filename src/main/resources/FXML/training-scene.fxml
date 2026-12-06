@@ -8,14 +8,17 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-radius: 15; -fx-background-color: #111111;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.TrainingController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-radius: 15; -fx-background-color: #111111;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.trainingControllers.TrainingController">
    <children>
-      <Button layoutX="725.0" layoutY="109.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="200.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="New training">
+      <Button layoutX="725.0" layoutY="109.0" mnemonicParsing="false" onAction="#showNewTrainingMenu" prefHeight="80.0" prefWidth="200.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="New training">
          <font>
             <Font name="Arial Bold" size="24.0" />
          </font>
       </Button>
-      <Button layoutX="845.0" layoutY="333.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="80.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Clear" />
+      <Button layoutX="845.0" layoutY="333.0" mnemonicParsing="false" onAction="#clearHistory" prefHeight="35.0" prefWidth="80.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Clear">
+         <font>
+            <Font name="Arial Bold" size="18.0" />
+         </font></Button>
       <AnchorPane layoutX="75.0" layoutY="49.0" prefHeight="200.0" prefWidth="300.0" style="-fx-background-color: #222222; -fx-background-radius: 15;" styleClass="pane-grid">
          <children>
             <Text layoutX="10.0" layoutY="94.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Check your history of trainings or create new" wrappingWidth="280.0">
@@ -35,7 +38,7 @@
             <VBox prefHeight="249.0" prefWidth="835.0" styleClass="pane-grid" stylesheets="@../style.css" />
          </content>
       </ScrollPane>
-      <Text fill="WHITE" fontSmoothingType="LCD" layoutX="398.0" layoutY="97.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hello! Username" wrappingWidth="280.0">
+      <Text fx:id="helloText" fill="WHITE" fontSmoothingType="LCD" layoutX="398.0" layoutY="97.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hello! Username" wrappingWidth="280.0">
          <font>
             <Font name="Arial Bold" size="48.0" />
          </font>
@@ -45,12 +48,12 @@
             <Font name="System Bold" size="36.0" />
          </font>
       </Label>
-      <Button layoutX="775.0" layoutY="242.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Add exercise">
+      <Button layoutX="775.0" layoutY="242.0" mnemonicParsing="false" onAction="#showAddExerciseMenu" prefHeight="50.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Add exercise">
          <font>
             <Font name="Arial Bold" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="575.0" layoutY="242.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Exercise list">
+      <Button layoutX="575.0" layoutY="242.0" mnemonicParsing="false" onAction="#showExerciseList" prefHeight="50.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Exercise list">
          <font>
             <Font name="Arial Bold" size="18.0" />
          </font>
