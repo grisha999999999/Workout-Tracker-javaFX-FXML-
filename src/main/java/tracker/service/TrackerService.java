@@ -74,6 +74,9 @@ public class TrackerService {
             throw new InputException("The exercise muscle group must not be empty");
         }
         user.addExerciseToSet(new Exercise(name, muscleGroup));
+    }
 
+    public void removeExercise(Exercise exercise) {
+        user.removeExercise(exercise);
     }
 }

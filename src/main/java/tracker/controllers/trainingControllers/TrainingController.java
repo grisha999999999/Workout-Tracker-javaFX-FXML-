@@ -45,7 +45,13 @@ public class TrainingController implements ServiceAware {
 
     @FXML
     void showExerciseList(ActionEvent event) {
-
+        if (service == null || service.getUser() == null) {
+            showAlert("Please, create profile");
+        } else if (service.getUser().getExerciseList() == null || service.getUser().getExerciseList().isEmpty()) {
+            showAlert("No added exercises");
+        } else {
+            openPopupMenu("/FXML/popups/trainingpage/checkExerciseMenu.fxml", "Exercise list", event);
+        }
     }
 
     @FXML
@@ -62,7 +68,7 @@ public class TrainingController implements ServiceAware {
         if (service.getUser() == null || service == null) {
             return;
         }
-        helloText.setText("Hello " + service.getUser().getName());
+        helloText.setText("Hello! " + service.getUser().getName());
     }
 
     private void showAlert(String contextText) {

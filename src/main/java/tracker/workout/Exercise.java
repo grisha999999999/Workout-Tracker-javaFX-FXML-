@@ -33,4 +33,9 @@ public class Exercise {
     public int hashCode() {
         return Objects.hash(name, muscleGroup);
     }
+
+    @Override
+    public String toString() {
+        return name + " (" + muscleGroup + "), personalBest: " + personalBest;
+    }
 }

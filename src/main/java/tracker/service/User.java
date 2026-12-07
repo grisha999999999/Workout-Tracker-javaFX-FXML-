@@ -5,10 +5,7 @@ import tracker.repository.Repository;
 import tracker.workout.Exercise;
 import tracker.workout.Workout;
 
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 
 public class User {
     private String name;
@@ -32,7 +29,7 @@ public class User {
         return weight;
     }
     public Set<Exercise> getExerciseList() {
-        return Collections.unmodifiableSet(exerciseSet);
+        return new LinkedHashSet<>(exerciseSet);
     }
 
     void addExerciseToSet(Exercise exercise) {
@@ -40,6 +37,9 @@ public class User {
             throw new InputException("This exercise has already been added");
         }
         exerciseSet.add(exercise);
+    }
+    void removeExercise(Exercise exercise) {
+        exerciseSet.remove(exercise);
     }
     void setName(String name) {
         this.name = name;
