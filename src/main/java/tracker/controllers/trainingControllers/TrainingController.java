@@ -56,7 +56,13 @@ public class TrainingController implements ServiceAware {
 
     @FXML
     void showNewTrainingMenu(ActionEvent event) {
-
+        if (service == null || service.getUser() == null) {
+            showAlert("Please, create profile");
+        } else if (service.getUser().getExerciseList() == null || service.getUser().getExerciseList().isEmpty()) {
+            showAlert("No added exercises");
+        } else {
+            openPopupMenu("/FXML/popups/trainingpage/newTrainingMenu.fxml", "Exercise list", event);
+        }
     }
 
     @FXML
