@@ -12,7 +12,6 @@ import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
-import tracker.controllers.interfaces.PopupControllerAware;
 import tracker.controllers.interfaces.ServiceAware;
 import tracker.service.TrackerService;
 import java.io.IOException;
@@ -62,13 +61,13 @@ public class ProfileController implements ServiceAware {
     @FXML
     void initialize() {
         notesArea.textProperty().addListener((_, _, newValue) -> {
-            if (service != null || service.getUser() != null) {
+            if (service != null && service.getUser() != null) {
                 service.updateUserNotes(newValue);
             }
         });
     }
 
-    public void updateData() {
+    private void updateData() {
         if (service == null || service.getUser() == null) {
             notesArea.setDisable(true);
             notesArea.setPromptText("Create profile before start writing");
@@ -98,9 +97,6 @@ public class ProfileController implements ServiceAware {
 
             T controller = loader.getController();
             controller.setService(this.service);
-            if (controller instanceof PopupControllerAware popupControllerAware) {
-                popupControllerAware.setController(this);
-            }
 
             Stage popupStage = new Stage();
             popupStage.setTitle(title);
@@ -112,6 +108,7 @@ public class ProfileController implements ServiceAware {
             popupStage.initOwner(ownerStage);
 
             popupStage.showAndWait();
+            updateData();
         } catch (IOException e) {
             e.printStackTrace();
         }

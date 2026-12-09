@@ -10,7 +10,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import tracker.controllers.profileControllers.ProfileController;
 import tracker.exceptions.InputException;
 import tracker.service.TrackerService;
 import tracker.workout.Exercise;

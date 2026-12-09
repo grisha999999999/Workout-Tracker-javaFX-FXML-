@@ -12,7 +12,7 @@ public class NumberParser {
 
     public double parseToDouble(String line) {
         try {
-            String rawLine = line.replace(".", ",");
+            String rawLine = line.replace(",", ".");
             return Double.parseDouble(rawLine);
         } catch (NumberFormatException e) {
             throw new NumberFormatException("Field must be a number");

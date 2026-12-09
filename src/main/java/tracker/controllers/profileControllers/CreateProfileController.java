@@ -4,12 +4,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import tracker.controllers.interfaces.PopupControllerAware;
 import tracker.controllers.interfaces.ServiceAware;
 import tracker.exceptions.InputException;
 import tracker.service.TrackerService;
 
-public class CreateProfileController implements ServiceAware, PopupControllerAware {
+public class CreateProfileController implements ServiceAware {
 
     @FXML
     private TextField inputName;
@@ -20,15 +19,12 @@ public class CreateProfileController implements ServiceAware, PopupControllerAwa
     @FXML
     private Text warningText;
 
-    private ProfileController controller;
     private TrackerService service;
 
     @Override
     public void setService(TrackerService service) {
         this.service = service;
     }
-    @Override
-    public <T> void setController(T controller) {this.controller = (ProfileController) controller;}
 
     @FXML
     void closeWindow() {
@@ -39,7 +35,6 @@ public class CreateProfileController implements ServiceAware, PopupControllerAwa
     void confirmCreate() {
         try {
             service.createUser(inputName.getText().trim(), inputWeight.getText().trim());
-            controller.updateData();
             closeMenu();
         } catch (InputException e) {
             warningText.setVisible(true);

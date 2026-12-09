@@ -3,8 +3,8 @@ package tracker.workout;
 import java.util.Objects;
 
 public class Exercise {
-    private String name;
-    private String muscleGroup;
+    private final String name;
+    private final String muscleGroup;
     private int personalBest;
 
     public Exercise(String name, String muscleGroup) {
@@ -14,12 +14,6 @@ public class Exercise {
 
     public String getName() {
         return name;
-    }
-    public String getMuscleGroup() {
-        return muscleGroup;
-    }
-    void setPersonalBest(int newPersonalBest) {
-        this.personalBest = newPersonalBest;
     }
 
     @Override

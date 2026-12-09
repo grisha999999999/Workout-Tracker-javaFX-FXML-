@@ -1,6 +1,5 @@
 package tracker.controllers.trainingControllers;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -24,9 +23,8 @@ public class ExerciseListController implements ServiceAware {
     private VBox container;
 
     @FXML
-    void closeMenu(ActionEvent event) {
-        Stage stage = (Stage) container.getScene().getWindow();
-        stage.close();
+    void closeMenu() {
+        closePage();
     }
 
 
@@ -38,12 +36,17 @@ public class ExerciseListController implements ServiceAware {
             Label item = new Label(i++ + ". " + exercise);
             item.setMaxWidth(Double.MAX_VALUE);
             item.setStyle("-fx-cursor: hand; -fx-font-size: 16px; -fx-font-weight: bold;");
-            item.setOnMouseClicked(event -> {
+            item.setOnMouseClicked(_ -> {
                 container.getChildren().remove(item);
                 service.removeExercise(exercise);
                 addItems();
             });
             container.getChildren().add(item);
         }
+    }
+
+    private void closePage() {
+        Stage stage = (Stage) container.getScene().getWindow();
+        stage.close();
     }
 }

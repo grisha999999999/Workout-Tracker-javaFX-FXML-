@@ -21,4 +21,9 @@ public class ExerciseSet {
     public int getDuration() {
         return duration;
     }
+
+    @Override
+    public String toString() {
+        return exercise + " | " + reps + "x" + sets;
+    }
 }

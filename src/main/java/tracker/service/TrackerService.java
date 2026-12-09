@@ -47,8 +47,7 @@ public class TrackerService {
             throw new InputException("Weight must not be empty");
         }
         try {
-            String rawNewWeight = newWeight.replace(",", ".");
-            double parsedWeight = Double.parseDouble(rawNewWeight);
+            double parsedWeight = parser.parseToDouble(newWeight);
             if (parsedWeight < 0 || parsedWeight > 300) {
                 throw new InputException("Enter the correct weight");
             }

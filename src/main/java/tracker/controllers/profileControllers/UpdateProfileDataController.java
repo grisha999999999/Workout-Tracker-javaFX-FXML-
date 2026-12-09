@@ -6,12 +6,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import tracker.controllers.interfaces.PopupControllerAware;
 import tracker.controllers.interfaces.ServiceAware;
 import tracker.exceptions.InputException;
 import tracker.service.TrackerService;
 
-public class UpdateProfileDataController implements ServiceAware, PopupControllerAware {
+public class UpdateProfileDataController implements ServiceAware {
     @FXML
     private Label enterNameText;
     @FXML
@@ -27,15 +26,12 @@ public class UpdateProfileDataController implements ServiceAware, PopupControlle
     @FXML
     private CheckBox weightCheckBox;
 
-    private ProfileController controller;
     private TrackerService service;
 
     @Override
     public void setService(TrackerService service) {
         this.service = service;
     }
-    @Override
-    public <T> void setController(T controller) {this.controller = (ProfileController) controller;}
 
     @FXML
     void showNameInput() {
@@ -58,7 +54,6 @@ public class UpdateProfileDataController implements ServiceAware, PopupControlle
     void confirmUpdate() {
         try {
             updateUser();
-            controller.updateData();
             closeScene();
         } catch (InputException e) {
             warningText.setText(e.getMessage());

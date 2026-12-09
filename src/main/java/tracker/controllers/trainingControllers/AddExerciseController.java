@@ -1,6 +1,5 @@
 package tracker.controllers.trainingControllers;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
@@ -27,12 +26,12 @@ public class AddExerciseController implements ServiceAware {
     private Text warningText;
 
     @FXML
-    void closeMenu(ActionEvent event) {
+    void closeMenu() {
         closeScene();
     }
 
     @FXML
-    void confirmCreate(ActionEvent event) {
+    void confirmCreate() {
         try {
             service.addExercise(inputName.getText().trim(), inputMuscleGroup.getText().trim());
             closeScene();
