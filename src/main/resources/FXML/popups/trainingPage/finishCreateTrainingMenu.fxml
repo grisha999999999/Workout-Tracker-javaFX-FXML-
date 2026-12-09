@@ -15,7 +15,7 @@
          </font>
       </Label>
       <TextField fx:id="inputReps" layoutX="339.0" layoutY="199.0" />
-      <TextField fx:id="InputSets" layoutX="339.0" layoutY="249.0" />
+      <TextField fx:id="inputSets" layoutX="339.0" layoutY="249.0" />
       <TextField fx:id="inputWeight" layoutX="339.0" layoutY="299.0" />
       <TextField fx:id="inputDuration" layoutX="339.0" layoutY="349.0" maxHeight="-Infinity" prefHeight="42.0" />
       <Label layoutX="88.0" layoutY="191.0" text="Enter reps:">
@@ -58,5 +58,10 @@
             <Font name="Arial Bold" size="18.0" />
          </font>
       </Button>
+      <Text fx:id="warningText" layoutX="21.0" layoutY="419.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Warning" visible="false" wrappingWidth="529.9912109375">
+         <font>
+            <Font name="Arial Bold" size="18.0" />
+         </font>
+      </Text>
    </children>
 </AnchorPane>

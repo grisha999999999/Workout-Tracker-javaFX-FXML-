@@ -15,19 +15,10 @@ public class ExerciseSet {
         this.duration = duration;
     }
 
-    public String getExerciseName() {
-        return exercise.getName();
-    }
-    public String geExerciseMuscleGroup() {return exercise.getMuscleGroup();}
-    public int getSets() {
-        return sets;
-    }
-
-    public int getReps() {
-        return reps;
-    }
-
-    protected double calculateBurnedCalories() {
+    public double calculateBurnedCalories() {
         return 3 * 3.5 * weight * duration/200;
+    }
+    public int getDuration() {
+        return duration;
     }
 }

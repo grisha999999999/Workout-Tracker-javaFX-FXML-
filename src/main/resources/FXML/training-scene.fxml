@@ -15,10 +15,6 @@
             <Font name="Arial Bold" size="24.0" />
          </font>
       </Button>
-      <Button layoutX="845.0" layoutY="333.0" mnemonicParsing="false" onAction="#clearHistory" prefHeight="35.0" prefWidth="80.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Clear">
-         <font>
-            <Font name="Arial Bold" size="18.0" />
-         </font></Button>
       <AnchorPane layoutX="75.0" layoutY="49.0" prefHeight="200.0" prefWidth="300.0" style="-fx-background-color: #222222; -fx-background-radius: 15;" styleClass="pane-grid">
          <children>
             <Text layoutX="10.0" layoutY="94.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Check your history of trainings or create new" wrappingWidth="280.0">
@@ -35,7 +31,7 @@
       </AnchorPane>
       <ScrollPane layoutX="75.0" layoutY="379.0" prefHeight="250.0" prefWidth="850.0" styleClass="scroll-bar">
          <content>
-            <VBox prefHeight="249.0" prefWidth="835.0" styleClass="pane-grid" stylesheets="@../style.css" />
+            <VBox fx:id="container" prefHeight="249.0" prefWidth="835.0" styleClass="pane-grid" stylesheets="@../style.css" />
          </content>
       </ScrollPane>
       <Text fx:id="helloText" fill="WHITE" fontSmoothingType="LCD" layoutX="398.0" layoutY="97.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hello! Username" wrappingWidth="280.0">

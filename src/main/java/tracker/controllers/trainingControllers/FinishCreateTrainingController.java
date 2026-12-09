@@ -9,18 +9,29 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
+import tracker.controllers.profileControllers.ProfileController;
+import tracker.exceptions.InputException;
 import tracker.service.TrackerService;
 import tracker.workout.Exercise;
+import tracker.workout.ExerciseSet;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class FinishCreateTrainingController {
     private TrackerService service;
     private List<Exercise> exerciseList;
+    private List<ExerciseSet> exerciseSetList;
+    private int numberOfExercises;
+    private int completedExercises;
 
     @FXML
-    private TextField InputSets;
+    private TextField inputSets;
+
+    @FXML
+    private Text warningText;
 
     @FXML
     private Text completedText;
@@ -41,8 +52,59 @@ public class FinishCreateTrainingController {
     private TextField inputWeight;
 
     @FXML
-    void finishTraining(ActionEvent event) {
+    void finishTraining() {
+        if (exerciseList.isEmpty()) {
+            service.createTraining(exerciseSetList);
+            ((Stage) finishButton.getScene().getWindow()).close();
+        } else {
+            try {
+                ExerciseSet exerciseSet = service.createExerciseSet(
+                        exerciseList.getFirst(),
+                        inputReps.getText().trim(),
+                        inputSets.getText().trim(),
+                        inputWeight.getText().trim(),
+                        inputDuration.getText().trim()
+                );
 
+                exerciseSetList.add(exerciseSet);
+                exerciseList.removeFirst();
+
+
+                if (exerciseList.isEmpty()) {
+                    finishButton.setText("Finish");
+                    clearScreen();
+                }
+
+                completedExercises++;
+                clearFields();
+                updateText();
+
+            } catch (InputException e) {
+                warningText.setVisible(true);
+                warningText.setText(e.getMessage());
+            }
+        }
+    }
+
+    private void updateText() {
+        completedText.setText("CompletedExercise: " + completedExercises + " / " + numberOfExercises);
+        if (!exerciseList.isEmpty()) {
+            currentExerciseText.setText("Current exercise: " + exerciseList.getFirst());
+        }
+    }
+
+    private void clearScreen() {
+        inputDuration.setVisible(false);
+        inputSets.setVisible(false);
+        inputReps.setVisible(false);
+        inputWeight.setVisible(false);
+    }
+
+    private void clearFields() {
+        inputWeight.clear();
+        inputSets.clear();
+        inputReps.clear();
+        inputDuration.clear();
     }
 
     @FXML
@@ -55,6 +117,10 @@ public class FinishCreateTrainingController {
     }
     public void setExerciseList(List<Exercise> exerciseList) {
         this.exerciseList = exerciseList;
+        exerciseSetList = new ArrayList<>();
+        numberOfExercises = exerciseList.size();
+        completedExercises = 0;
+        updateText();
     }
 
     private void openPreviousPage(ActionEvent event) {

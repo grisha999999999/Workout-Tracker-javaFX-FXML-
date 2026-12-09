@@ -68,7 +68,7 @@ public class ProfileController implements ServiceAware {
         });
     }
 
-    void updateData() {
+    public void updateData() {
         if (service == null || service.getUser() == null) {
             notesArea.setDisable(true);
             notesArea.setPromptText("Create profile before start writing");

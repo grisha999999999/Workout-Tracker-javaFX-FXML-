@@ -37,10 +37,8 @@ public class CreateTrainingController implements ServiceAware {
     private VBox container;
 
     @FXML
-    void closeMenu(ActionEvent event) {
-
-        Stage stage = (Stage) container.getScene().getWindow();
-        stage.close();
+    void closeMenu() {
+        closePage();
     }
 
     @FXML
@@ -110,5 +108,10 @@ public class CreateTrainingController implements ServiceAware {
         DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
         alert.showAndWait();
+    }
+
+    private void closePage() {
+        Stage stage = (Stage) container.getScene().getWindow();
+        stage.close();
     }
 }

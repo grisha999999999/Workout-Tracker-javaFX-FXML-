@@ -8,13 +8,17 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import tracker.controllers.interfaces.ServiceAware;
 import tracker.service.TrackerService;
+import tracker.workout.Workout;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Objects;
 
 public class TrainingController implements ServiceAware {
@@ -27,12 +31,10 @@ public class TrainingController implements ServiceAware {
     }
 
     @FXML
-    private Text helloText;
+    private VBox container;
 
     @FXML
-    void clearHistory(ActionEvent event) {
-
-    }
+    private Text helloText;
 
     @FXML
     void showAddExerciseMenu(ActionEvent event) {
@@ -70,11 +72,23 @@ public class TrainingController implements ServiceAware {
 
     }
 
-    void updateData() {
+     private void updateData() {
         if (service.getUser() == null || service == null) {
             return;
         }
         helloText.setText("Hello! " + service.getUser().getName());
+        addItems();
+    }
+
+    private void addItems() {
+        container.getChildren().clear();
+        List<Workout> trainings = service.getUser().getTrainings();
+        for (Workout training : trainings) {
+            Label item = new Label(training.toString());
+            item.setMaxWidth(Double.MAX_VALUE);
+            item.setStyle("-fx-cursor: hand; -fx-font-size: 24px; -fx-font-weight: bold;");
+            container.getChildren().add(item);
+        }
     }
 
     private void showAlert(String contextText) {
@@ -106,6 +120,7 @@ public class TrainingController implements ServiceAware {
             popupStage.initOwner(ownerStage);
 
             popupStage.showAndWait();
+            updateData();
         } catch (IOException e) {
             e.printStackTrace();
         }

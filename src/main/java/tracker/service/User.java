@@ -1,7 +1,6 @@
 package tracker.service;
 
 import tracker.exceptions.InputException;
-import tracker.repository.Repository;
 import tracker.workout.Exercise;
 import tracker.workout.Workout;
 
@@ -12,7 +11,7 @@ public class User {
     private String note;
     private double weight;
     private final Set<Exercise> exerciseSet = new TreeSet<>(Comparator.comparing(Exercise::getName));
-    private Repository<Workout> training;
+    private final List<Workout> trainings = new ArrayList<>();
 
     public User(String name, double weight) {
         this.name = name;
@@ -31,6 +30,7 @@ public class User {
     public Set<Exercise> getExerciseList() {
         return new LinkedHashSet<>(exerciseSet);
     }
+    public List<Workout> getTrainings() {return new ArrayList<>(trainings);}
 
     void addExerciseToSet(Exercise exercise) {
         if (exerciseSet.contains(exercise)) {
@@ -50,4 +50,5 @@ public class User {
     void setWeight(double weight) {
         this.weight = weight;
     }
+    void addTraining(Workout workout) {trainings.add(workout);}
 }
