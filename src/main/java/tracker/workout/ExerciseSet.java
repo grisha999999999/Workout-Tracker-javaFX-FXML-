@@ -15,8 +15,8 @@ public class ExerciseSet {
         this.duration = duration;
     }
 
-    public double calculateBurnedCalories() {
-        return 3.5 * weight * duration/60;
+    public double calculateBurnedCalories(double userWeight) {
+        return (5 * 3.5 * userWeight * ((double) duration /60))/200;
     }
     public int calculateTrainingVolume() {return (int) weight * reps * sets;}
     public int getDuration() {
@@ -25,6 +25,6 @@ public class ExerciseSet {
 
     @Override
     public String toString() {
-        return exercise + " | " + reps + "x" + sets;
+        return exercise + " | " + reps + "x" + sets + " | " + weight + " kg";
     }
 }

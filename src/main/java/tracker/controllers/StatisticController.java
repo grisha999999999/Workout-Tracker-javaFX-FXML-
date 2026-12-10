@@ -42,7 +42,8 @@ public class StatisticController implements ServiceAware {
     private void updateData() {
         List<String> data = service.getDataForStatistic();
         totalTimeText.setText(data.getFirst() + " minutes");
-        burnedCaloriesText.setText(data.get(1));
+        int index = data.get(1).indexOf(".");
+        burnedCaloriesText.setText(data.get(1).substring(0, index + 3));
         totalWeightText.setText(data.get(2) + " kg");
         trainingSessionsText.setText(data.getLast());
         weightChangeText.setText(service.getUser().getWeightChange() + " kg");

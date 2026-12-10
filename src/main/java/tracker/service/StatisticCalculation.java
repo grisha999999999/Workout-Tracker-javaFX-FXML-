@@ -12,7 +12,7 @@ public class StatisticCalculation {
     }
 
     int calculateTotalTime(User user) {
-        return user.getTrainings().stream().mapToInt(Workout::getDuration).sum();
+        return (user.getTrainings().stream().mapToInt(Workout::getDuration).sum()) / 60;
     }
 
     int calculateTotalWeight(User user) {

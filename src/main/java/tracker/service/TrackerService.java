@@ -98,7 +98,7 @@ public class TrackerService {
         double caloriesBurned = 0;
         int fullDuration = 0;
         for (ExerciseSet exerciseSet : list) {
-            caloriesBurned += exerciseSet.calculateBurnedCalories();
+            caloriesBurned += exerciseSet.calculateBurnedCalories(user.getWeight());
             fullDuration += exerciseSet.getDuration();
         }
         user.addTraining(new Workout("Training ", list, fullDuration, caloriesBurned));
