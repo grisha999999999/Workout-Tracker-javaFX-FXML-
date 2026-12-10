@@ -5,11 +5,13 @@ import tracker.workout.Exercise;
 import tracker.workout.ExerciseSet;
 import tracker.workout.Workout;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TrackerService {
     private User user;
     private final NumberParser parser = new NumberParser();
+    private final StatisticCalculation calculator = new StatisticCalculation();
 
     public User getUser() {return user;}
 
@@ -33,6 +35,7 @@ public class TrackerService {
         }
 
         this.user = new User(name, parsedWeight);
+        user.setFirstWeight(parsedWeight);
     }
 
     public void updateProfileName(String newName) {
@@ -100,4 +103,14 @@ public class TrackerService {
         }
         user.addTraining(new Workout("Training ", list, fullDuration, caloriesBurned));
     }
+
+    public List<String> getDataForStatistic() {
+        return new ArrayList<>(List.of(
+                String.valueOf(calculator.calculateTotalTime(user)),
+                String.valueOf(calculator.calculateAllBurnedCalories(user)),
+                String.valueOf(calculator.calculateTotalWeight(user)),
+                String.valueOf(user.getTrainings().getFirst().getCount())
+        ));
+    }
+
 }

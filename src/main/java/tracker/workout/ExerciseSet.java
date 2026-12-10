@@ -16,8 +16,9 @@ public class ExerciseSet {
     }
 
     public double calculateBurnedCalories() {
-        return 3 * 3.5 * weight * duration/200;
+        return 3.5 * weight * duration/60;
     }
+    public int calculateTrainingVolume() {return (int) weight * reps * sets;}
     public int getDuration() {
         return duration;
     }

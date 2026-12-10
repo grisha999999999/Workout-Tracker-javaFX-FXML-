@@ -10,6 +10,7 @@ public class User {
     private String name;
     private String note;
     private double weight;
+    private double firstWeight;
     private final Set<Exercise> exerciseSet = new TreeSet<>(Comparator.comparing(Exercise::getName));
     private final List<Workout> trainings = new ArrayList<>();
 
@@ -31,6 +32,7 @@ public class User {
         return new LinkedHashSet<>(exerciseSet);
     }
     public List<Workout> getTrainings() {return new ArrayList<>(trainings);}
+    public double getWeightChange() {return weight - firstWeight;}
 
     void addExerciseToSet(Exercise exercise) {
         if (exerciseSet.contains(exercise)) {
@@ -50,5 +52,6 @@ public class User {
     void setWeight(double weight) {
         this.weight = weight;
     }
+    void setFirstWeight(double weight) {this.firstWeight = weight;}
     void addTraining(Workout workout) {trainings.add(workout);}
 }

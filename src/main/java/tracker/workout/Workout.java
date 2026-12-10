@@ -19,6 +19,7 @@ public class Workout {
         this.training = training;
     }
 
+    public int getCount() {return count;}
     public String getName() {
         return name;
     }

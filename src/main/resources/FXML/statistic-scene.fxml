@@ -19,6 +19,11 @@
                   <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
+            <Label fx:id="trainingSessionsText" layoutX="103.0" layoutY="106.0" text="0" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
       <AnchorPane layoutX="390.0" layoutY="113.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
@@ -28,15 +33,25 @@
                   <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
+            <Label fx:id="burnedCaloriesText" layoutX="106.0" layoutY="106.0" text="0" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
       <AnchorPane layoutX="717.0" layoutY="113.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
          <children>
-            <Text layoutX="27.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total time:" textAlignment="CENTER" wrappingWidth="166.0400390625">
+            <Text layoutX="27.0" layoutY="73.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total time:" textAlignment="CENTER" wrappingWidth="166.0400390625">
                <font>
                   <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
+            <Label fx:id="totalTimeText" layoutX="103.0" layoutY="103.0" text="0" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
       <AnchorPane layoutX="50.0" layoutY="419.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
@@ -46,6 +61,11 @@
                   <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
+            <Label fx:id="totalWeightText" layoutX="101.0" layoutY="113.0" text="0" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
       <AnchorPane layoutX="390.0" layoutY="419.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
@@ -55,6 +75,11 @@
                   <Font name="Calibri Bold" size="28.0" />
                </font>
             </Text>
+            <Label fx:id="improvementBestsText" layoutX="98.0" layoutY="119.0" text="0" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
       <AnchorPane layoutX="717.0" layoutY="419.0" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #222222; -fx-background-radius: 15;">
@@ -64,6 +89,11 @@
                   <Font name="Calibri Bold" size="36.0" />
                </font>
             </Text>
+            <Label fx:id="weightChangeText" layoutX="100.0" layoutY="115.0" text="0" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
    </children>
