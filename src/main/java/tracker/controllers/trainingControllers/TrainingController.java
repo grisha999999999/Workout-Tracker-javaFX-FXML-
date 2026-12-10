@@ -87,6 +87,9 @@ public class TrainingController implements ServiceAware {
             Label item = new Label(training.toString());
             item.setMaxWidth(Double.MAX_VALUE);
             item.setStyle("-fx-cursor: hand; -fx-font-size: 24px; -fx-font-weight: bold;");
+            item.setOnMouseClicked(_ -> {
+                openTrainingStructure(training);
+            });
             container.getChildren().add(item);
         }
     }
@@ -124,6 +127,34 @@ public class TrainingController implements ServiceAware {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void openTrainingStructure(Workout workout) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                    "/FXML/popups/trainingPage/showTrainingStructure.fxml")
+            );
+            Parent root = loader.load();
+
+            TrainingStructureController controller = loader.getController();
+            controller.setWorkout(workout);
+
+            Stage popupStage = new Stage();
+            popupStage.setTitle("Training structure");
+            popupStage.setScene(new Scene(root));
+            popupStage.setResizable(false);
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+
+            Stage ownerStage = (Stage) container.getScene().getWindow();
+            popupStage.initOwner(ownerStage);
+
+            popupStage.showAndWait();
+
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
 }

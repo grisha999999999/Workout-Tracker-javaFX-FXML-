@@ -1,6 +1,7 @@
 package tracker.workout;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Workout {
@@ -21,6 +22,7 @@ public class Workout {
     public String getName() {
         return name;
     }
+    public List<ExerciseSet> getTraining() {return new ArrayList<>(training);}
     public int getDuration() {
         return duration;
     }
