@@ -12,19 +12,14 @@ public class TrackerService {
     private User user;
     private final NumberParser parser = new NumberParser();
     private final StatisticCalculation calculator = new StatisticCalculation();
+    private final LineChecker checker = new LineChecker();
 
     public User getUser() {return user;}
 
     public void createUser(String name, String weight) {
-        if (name.isBlank()) {
-            throw new InputException("The name must not be empty");
-        }
-        if (weight.isBlank()) {
-            throw new InputException("Weight must not be empty");
-        }
-
         double parsedWeight;
         try {
+            checker.checkLines(name, weight);
             parsedWeight = parser.parseToDouble(weight);
         } catch (NumberFormatException e) {
             throw new InputException("weight must be a number");
@@ -39,17 +34,13 @@ public class TrackerService {
     }
 
     public void updateProfileName(String newName) {
-        if (newName.isBlank()) {
-            throw new InputException("The name must not be empty");
-        }
+        checker.checkLines(newName);
         user.setName(newName);
     }
 
     public void updateProfileWeight(String newWeight) {
-        if (newWeight.isBlank()) {
-            throw new InputException("Weight must not be empty");
-        }
         try {
+            checker.checkLines(newWeight);
             double parsedWeight = parser.parseToDouble(newWeight);
             if (parsedWeight < 0 || parsedWeight > 300) {
                 throw new InputException("Enter the correct weight");
@@ -66,12 +57,7 @@ public class TrackerService {
     }
 
     public void addExercise(String name, String muscleGroup) {
-        if (name.isBlank()) {
-            throw new InputException("The exercise name must not be empty");
-        }
-        if (muscleGroup.isBlank()) {
-            throw new InputException("The exercise muscle group must not be empty");
-        }
+        checker.checkLines(name, muscleGroup);
         user.addExerciseToSet(new Exercise(name, muscleGroup));
     }
 
@@ -79,11 +65,22 @@ public class TrackerService {
         user.removeExercise(exercise);
     }
 
-    public ExerciseSet createExerciseSet(Exercise exercise, String reps, String sets, String weight, String duration) {
-        if (reps.isBlank() || sets.isBlank() || weight.isBlank() || duration.isBlank()) {
-            throw new InputException("Fill out all fields");
-        }
+    public void updateExerciseBest(String inputNewBest, Exercise exercise) {
         try {
+            checker.checkLines(inputNewBest);
+            int newBest = parser.parseToInt(inputNewBest.trim());
+            if (newBest < exercise.getPersonalBest()) {
+                throw new InputException("A new record cannot be lower than the old one");
+            }
+            exercise.setPersonalBest(newBest);
+        } catch (NumberFormatException e) {
+            throw new InputException(e.getMessage());
+        }
+    }
+
+    public ExerciseSet createExerciseSet(Exercise exercise, String reps, String sets, String weight, String duration) {
+        try {
+            checker.checkLines(reps, sets, weight, duration);
             int parsedReps = parser.parseToInt(reps);
             int parseSets = parser.parseToInt(sets);
             double parseWeight = parser.parseToDouble(weight);
