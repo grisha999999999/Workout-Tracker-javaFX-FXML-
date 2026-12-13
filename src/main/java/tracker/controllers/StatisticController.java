@@ -40,14 +40,28 @@ public class StatisticController implements ServiceAware {
     }
 
     private void updateData() {
-        List<String> data = service.getDataForStatistic();
+        if (service == null || service.getUser() == null) {
+            return;
+        }
+
+        List<String> data = service.getTrainingDataForStatistic();
+
         totalTimeText.setText(data.getFirst() + " minutes");
-        int index = data.get(1).indexOf(".");
-        burnedCaloriesText.setText(data.get(1).substring(0, index + 3));
+
+
+        burnedCaloriesText.setText(cutline(data.get(1)));
+
         totalWeightText.setText(data.get(2) + " kg");
         trainingSessionsText.setText(data.getLast());
-        weightChangeText.setText(service.getUser().getWeightChange() + " kg");
 
+        improvementBestsText.setText(cutline(service.getImprovementBestAverage()));
+
+        weightChangeText.setText(service.getUser().getWeightChange() + " kg");
+    }
+
+    private String cutline(String line) {
+        int dotIndex = line.indexOf(".");
+        return line.substring(0, dotIndex + 2);
     }
 
 }

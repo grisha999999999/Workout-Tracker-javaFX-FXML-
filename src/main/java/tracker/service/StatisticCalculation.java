@@ -1,5 +1,6 @@
 package tracker.service;
 
+import tracker.workout.Exercise;
 import tracker.workout.ExerciseSet;
 import tracker.workout.Workout;
 
@@ -23,5 +24,9 @@ public class StatisticCalculation {
                      mapToInt(ExerciseSet::calculateTrainingVolume).sum();
         }
         return result;
+    }
+
+    double calculateTotalImprovementBest(User user) {
+        return user.getExerciseList().stream().mapToDouble(Exercise::getDiffBest).average().orElse(0);
     }
 }

@@ -22,6 +22,9 @@ public class ExerciseSet {
     public int getDuration() {
         return duration;
     }
+    public Exercise getExercise() {
+        return exercise;
+    }
 
     @Override
     public String toString() {

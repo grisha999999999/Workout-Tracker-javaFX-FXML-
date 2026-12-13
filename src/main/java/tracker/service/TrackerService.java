@@ -101,12 +101,19 @@ public class TrackerService {
         user.addTraining(new Workout("Training ", list, fullDuration, caloriesBurned));
     }
 
-    public List<String> getDataForStatistic() {
+    public String getImprovementBestAverage() {
+        return String.valueOf(calculator.calculateTotalImprovementBest(user));
+    }
+
+    public List<String> getTrainingDataForStatistic() {
+        if (user == null || user.getTrainings() == null || user.getTrainings().isEmpty()) {
+            return List.of("0", "0.00", "0", "0");
+        }
         return new ArrayList<>(List.of(
                 String.valueOf(calculator.calculateTotalTime(user)),
                 String.valueOf(calculator.calculateAllBurnedCalories(user)),
                 String.valueOf(calculator.calculateTotalWeight(user)),
-                String.valueOf(user.getTrainings().getFirst().getCount())
+                String.valueOf(user.getTrainings().size())
         ));
     }
 
