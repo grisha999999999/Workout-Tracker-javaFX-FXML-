@@ -1,4 +1,4 @@
-package tracker.service;
+package tracker.service.util;
 
 import tracker.exceptions.InputException;
 

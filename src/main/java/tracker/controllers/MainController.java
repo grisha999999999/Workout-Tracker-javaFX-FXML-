@@ -9,11 +9,14 @@ import tracker.controllers.interfaces.ServiceAware;
 import tracker.service.TrackerService;
 
 public class MainController {
+    private TrackerService service;
 
+    public void setService(TrackerService service) {
+        this.service = service;
+        loadPage("training-scene.fxml");
+    }
     @FXML
     private StackPane pagePlace;
-
-    private final TrackerService service = new TrackerService();
 
     @FXML
     void showProfileScene() {
@@ -27,11 +30,6 @@ public class MainController {
 
     @FXML
     void showTrainingScene() {
-        loadPage("training-scene.fxml");
-    }
-
-    @FXML
-    void initialize() {
         loadPage("training-scene.fxml");
     }
 

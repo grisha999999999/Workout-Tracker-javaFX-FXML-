@@ -1,6 +1,8 @@
 package tracker.workout;
 
-public class ExerciseSet {
+import java.io.Serializable;
+
+public class ExerciseSet implements Serializable {
     private final Exercise exercise;
     private final int reps;
     private final int sets;

@@ -1,36 +1,61 @@
 package tracker.service;
 
 import tracker.exceptions.InputException;
+import tracker.service.util.ObjectManager;
+import tracker.service.util.LineChecker;
+import tracker.service.util.NumberParser;
+import tracker.service.util.StatisticCalculation;
 import tracker.workout.Exercise;
 import tracker.workout.ExerciseSet;
 import tracker.workout.Workout;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class TrackerService {
     private User user;
+
     private final NumberParser parser = new NumberParser();
     private final StatisticCalculation calculator = new StatisticCalculation();
     private final LineChecker checker = new LineChecker();
 
+    private final ObjectManager objectManager = new ObjectManager();
+    private final ScheduledExecutorService saveExecutor = Executors.newSingleThreadScheduledExecutor();
+    private final Object lock = new Object();
+
+    public TrackerService() {
+        if (Files.exists(Path.of("user.dat"))) {
+            try {
+                this.user = objectManager.loadUser();
+            } catch (IOException | ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+        }
+        startAutoSave();
+    }
+
     public User getUser() {return user;}
 
     public void createUser(String name, String weight) {
-        double parsedWeight;
         try {
             checker.checkLines(name, weight);
-            parsedWeight = parser.parseToDouble(weight);
+             double parsedWeight = parser.parseToDouble(weight);
+
+            if (parsedWeight < 0 || parsedWeight > 250) {
+                throw new InputException("Enter the correct weight");
+            }
+
+            this.user = new User(name, parsedWeight);
+            user.setFirstWeight(parsedWeight);
         } catch (NumberFormatException e) {
             throw new InputException("weight must be a number");
         }
-
-        if (parsedWeight < 0 || parsedWeight > 250) {
-            throw new InputException("Enter the correct weight");
-        }
-
-        this.user = new User(name, parsedWeight);
-        user.setFirstWeight(parsedWeight);
     }
 
     public void updateProfileName(String newName) {
@@ -117,4 +142,29 @@ public class TrackerService {
         ));
     }
 
+    public void startAutoSave() {
+        saveExecutor.scheduleAtFixedRate(this::saveNow, 15, 15, TimeUnit.SECONDS);
+    }
+
+
+    public void saveNow(){
+        synchronized (lock) {
+            if (user == null) return;
+            objectManager.saveUser(this.user);
+        }
+    }
+
+    public void shutdown() {
+        saveExecutor.submit(this::saveNow);
+
+        saveExecutor.shutdown();
+        try {
+            if (!saveExecutor.awaitTermination(3, TimeUnit.SECONDS)) {
+                saveExecutor.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            saveExecutor.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
+    }
 }

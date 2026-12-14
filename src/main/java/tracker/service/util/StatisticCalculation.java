@@ -1,5 +1,6 @@
-package tracker.service;
+package tracker.service.util;
 
+import tracker.service.User;
 import tracker.workout.Exercise;
 import tracker.workout.ExerciseSet;
 import tracker.workout.Workout;
@@ -8,15 +9,15 @@ import java.util.List;
 
 public class StatisticCalculation {
 
-    double calculateAllBurnedCalories(User user) {
+    public double calculateAllBurnedCalories(User user) {
         return user.getTrainings().stream().mapToDouble(Workout::getCaloriesBurnedInTraining).sum();
     }
 
-    int calculateTotalTime(User user) {
+    public int calculateTotalTime(User user) {
         return (user.getTrainings().stream().mapToInt(Workout::getDuration).sum()) / 60;
     }
 
-    int calculateTotalWeight(User user) {
+    public int calculateTotalWeight(User user) {
         List<Workout> trainings = user.getTrainings();
         int result = 0;
         for (Workout training : trainings) {
@@ -26,7 +27,7 @@ public class StatisticCalculation {
         return result;
     }
 
-    double calculateTotalImprovementBest(User user) {
+    public double calculateTotalImprovementBest(User user) {
         return user.getExerciseList().stream().mapToDouble(Exercise::getDiffBest).average().orElse(0);
     }
 }

@@ -4,14 +4,15 @@ import tracker.exceptions.InputException;
 import tracker.workout.Exercise;
 import tracker.workout.Workout;
 
+import java.io.Serializable;
 import java.util.*;
 
-public class User {
+public class User implements Serializable {
     private String name;
     private String note;
     private double weight;
     private double firstWeight;
-    private final Set<Exercise> exerciseSet = new TreeSet<>(Comparator.comparing(Exercise::getName));
+    private final Set<Exercise> exerciseSet = new TreeSet<>();
     private final List<Workout> trainings = new ArrayList<>();
 
     public User(String name, double weight) {

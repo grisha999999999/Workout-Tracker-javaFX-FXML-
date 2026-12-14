@@ -1,10 +1,11 @@
 package tracker.workout;
 
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Workout {
+public class Workout implements Serializable {
     private final String name;
     private final int duration;
     private final double caloriesBurnedInTraining;
@@ -19,7 +20,6 @@ public class Workout {
         this.training = training;
     }
 
-    public int getCount() {return count;}
     public String getName() {
         return name;
     }

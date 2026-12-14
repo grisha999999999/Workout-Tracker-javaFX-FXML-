@@ -1,9 +1,10 @@
 package tracker.workout;
 
 
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Exercise {
+public class Exercise implements Serializable, Comparable<Exercise> {
     private final String name;
     private final String muscleGroup;
     private int personalBest;
@@ -43,5 +44,10 @@ public class Exercise {
     @Override
     public String toString() {
         return name + " (" + muscleGroup + "), PB: " + personalBest;
+    }
+
+    @Override
+    public int compareTo(Exercise o) {
+        return this.name.compareTo(o.name);
     }
 }
