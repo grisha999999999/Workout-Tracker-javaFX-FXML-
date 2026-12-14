@@ -7,7 +7,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #111111; -fx-background-radius: 15;" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tracker.controllers.StatisticController">
    <children>
-      <Label layoutX="56.0" layoutY="24.0" prefHeight="70.0" prefWidth="456.0" text="Monthly statistics">
+      <Label layoutX="56.0" layoutY="24.0" prefHeight="70.0" prefWidth="456.0" text="Statistic">
          <font>
             <Font name="Arial Bold" size="48.0" />
          </font>

@@ -53,15 +53,5 @@
             <Font name="Arial Bold" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="800.0" layoutY="450.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text="Update best">
-         <font>
-            <Font name="Arial Bold" size="18.0" />
-         </font>
-      </Button>
-      <Button layoutX="800.0" layoutY="550.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="150.0" style="-fx-background-radius: 15; -fx-border-radius: 15;" text=" show best records" textAlignment="CENTER" wrapText="true">
-         <font>
-            <Font name="Arial Bold" size="18.0" />
-         </font>
-      </Button>
    </children>
 </AnchorPane>
