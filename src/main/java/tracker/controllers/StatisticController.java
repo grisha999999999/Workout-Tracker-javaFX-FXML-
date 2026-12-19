@@ -51,12 +51,12 @@ public class StatisticController implements ServiceAware {
 
         burnedCaloriesText.setText(cutline(data.get(1)));
 
-        totalWeightText.setText(data.get(2) + " kg");
+        totalWeightText.setText(data.get(2) + " ton");
         trainingSessionsText.setText(data.getLast());
 
         improvementBestsText.setText(cutline(service.getImprovementBestAverage()));
 
-        weightChangeText.setText(service.getUser().getWeightChange() + " kg");
+        weightChangeText.setText(cutline(String.valueOf(service.getUser().getWeightChange())) + " kg");
     }
 
     private String cutline(String line) {

@@ -24,7 +24,7 @@ public class StatisticCalculation {
              result += training.getTraining().stream().
                      mapToInt(ExerciseSet::calculateTrainingVolume).sum();
         }
-        return result;
+        return result / 1000;
     }
 
     public double calculateTotalImprovementBest(User user) {

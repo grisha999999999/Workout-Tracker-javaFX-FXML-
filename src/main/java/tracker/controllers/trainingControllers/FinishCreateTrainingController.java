@@ -52,36 +52,32 @@ public class FinishCreateTrainingController {
 
     @FXML
     void finishTraining() {
-        if (exerciseList.isEmpty()) {
-            service.createTraining(exerciseSetList);
-            ((Stage) finishButton.getScene().getWindow()).close();
-        } else {
-            try {
-                ExerciseSet exerciseSet = service.createExerciseSet(
-                        exerciseList.getFirst(),
-                        inputReps.getText().trim(),
-                        inputSets.getText().trim(),
-                        inputWeight.getText().trim(),
-                        inputDuration.getText().trim()
-                );
+        try {
+            ExerciseSet exerciseSet = service.createExerciseSet(
+                    exerciseList.getFirst(),
+                    inputReps.getText().trim(),
+                    inputSets.getText().trim(),
+                    inputWeight.getText().trim(),
+                    inputDuration.getText().trim()
+            );
 
-                exerciseSetList.add(exerciseSet);
-                exerciseList.removeFirst();
+            exerciseSetList.add(exerciseSet);
+            exerciseList.removeFirst();
 
 
-                if (exerciseList.isEmpty()) {
-                    finishButton.setText("Finish");
-                    clearScreen();
-                }
-
-                completedExercises++;
-                clearFields();
-                updateText();
-
-            } catch (InputException e) {
-                warningText.setVisible(true);
-                warningText.setText(e.getMessage());
+            if (exerciseList.isEmpty()) {
+                finishButton.setText("Finish");
+                service.createTraining(exerciseSetList);
+                ((Stage) finishButton.getScene().getWindow()).close();
             }
+
+            completedExercises++;
+            clearFields();
+            updateText();
+
+        } catch (InputException e) {
+            warningText.setVisible(true);
+            warningText.setText(e.getMessage());
         }
     }
 
@@ -92,12 +88,6 @@ public class FinishCreateTrainingController {
         }
     }
 
-    private void clearScreen() {
-        inputDuration.setVisible(false);
-        inputSets.setVisible(false);
-        inputReps.setVisible(false);
-        inputWeight.setVisible(false);
-    }
 
     private void clearFields() {
         inputWeight.clear();
